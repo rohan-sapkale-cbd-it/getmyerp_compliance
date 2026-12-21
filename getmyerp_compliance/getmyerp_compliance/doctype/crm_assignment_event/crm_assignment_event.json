@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "consultancy_company",
+  "establishment",
+  "monthly_tracker",
+  "event_type",
+  "batch_reference",
+  "column_break_audit",
+  "from_user",
+  "to_user",
+  "reassigned_by",
+  "reassigned_on",
+  "tracker_status_at_event",
+  "reason"
+ ],
+ "fields": [
+  {
+   "default": "ASG-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ASG-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Consultancy Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "establishment",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Establishment",
+   "options": "Compliance Establishment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "monthly_tracker",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Monthly Tracker",
+   "options": "CRM Monthly Tracker"
+  },
+  {
+   "default": "Reassignment",
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Event Type",
+   "options": "Initial Assignment\nReassignment\nBulk Reassignment\nHandover on Leave\nBackup Activation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "batch_reference",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Batch Reference"
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "From User",
+   "options": "User"
+  },
+  {
+   "fieldname": "to_user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "To User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reassigned_by",
+   "fieldtype": "Link",
+   "label": "Reassigned By",
+   "options": "User",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "reassigned_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Reassigned On",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "tracker_status_at_event",
+   "fieldtype": "Data",
+   "label": "Tracker Stage at Event",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "CRM Assignment Event",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "reassigned_on",
+ "sort_order": "DESC",
+ "states": []
+}

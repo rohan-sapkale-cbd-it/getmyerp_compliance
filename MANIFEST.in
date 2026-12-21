@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include getmyerp_compliance *.css
+recursive-include getmyerp_compliance *.csv
+recursive-include getmyerp_compliance *.html
+recursive-include getmyerp_compliance *.ico
+recursive-include getmyerp_compliance *.js
+recursive-include getmyerp_compliance *.json
+recursive-include getmyerp_compliance *.md
+recursive-include getmyerp_compliance *.png
+recursive-include getmyerp_compliance *.py
+recursive-include getmyerp_compliance *.svg
+recursive-include getmyerp_compliance *.txt
+recursive-exclude getmyerp_compliance *.pyc

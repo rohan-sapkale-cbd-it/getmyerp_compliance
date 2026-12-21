@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dedupe_key",
+  "event_type",
+  "channel",
+  "delivery_status",
+  "column_break_target",
+  "consultancy_company",
+  "establishment",
+  "monthly_tracker",
+  "recipient_user",
+  "sent_on",
+  "payload_section",
+  "subject",
+  "message",
+  "error_message",
+  "metadata_json"
+ ],
+ "fields": [
+  {
+   "default": "ALT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ALT-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "dedupe_key",
+   "fieldtype": "Data",
+   "label": "Dedupe Key",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Event Type",
+   "options": "New Assignment\nBulk Reassignment\nList Not Received\nFollow-up Due\nDSC Expiry 30d\nDSC Expiry 15d\nDSC Expiry 7d\nDSC Expired\nOwner Daily Digest\nPayment Confirmation Missing",
+   "reqd": 1
+  },
+  {
+   "default": "Frappe In-App",
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Channel",
+   "options": "Frappe In-App\nEmail\nRaven Future\nWhatsApp Future",
+   "reqd": 1
+  },
+  {
+   "default": "Queued",
+   "fieldname": "delivery_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Delivery Status",
+   "options": "Queued\nSent\nSkipped - Dedupe\nFailed\nGated Channel",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_target",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "label": "Consultancy Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "establishment",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Establishment",
+   "options": "Compliance Establishment"
+  },
+  {
+   "fieldname": "monthly_tracker",
+   "fieldtype": "Link",
+   "label": "Monthly Tracker",
+   "options": "CRM Monthly Tracker"
+  },
+  {
+   "fieldname": "recipient_user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Recipient User",
+   "options": "User"
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Sent On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payload_section",
+   "fieldtype": "Section Break",
+   "label": "Alert Content & Metadata"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Subject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message"
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Error Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "metadata_json",
+   "fieldtype": "Code",
+   "label": "Metadata (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "CRM Alert Log",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "sent_on",
+ "sort_order": "DESC",
+ "states": []
+}

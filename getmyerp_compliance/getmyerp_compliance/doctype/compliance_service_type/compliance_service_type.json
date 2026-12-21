@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "autoname": "field:service_code",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "service_code",
+  "service_name",
+  "is_phase_1_active",
+  "sort_order",
+  "column_break_meta",
+  "default_frequency",
+  "default_target_day",
+  "color_badge",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "service_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Service Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "service_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Service Name",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Uncheck for future Phase 2-5 services (e.g. PT, LWF, TDS) so Phase 1 tracker generation stays scoped to PF & ESIC.",
+   "fieldname": "is_phase_1_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active in Phase 1"
+  },
+  {
+   "default": "1",
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "default_frequency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Default Frequency",
+   "options": "Monthly\nQuarterly\nHalf-Yearly\nAnnual"
+  },
+  {
+   "description": "Leave blank until approved statutory rule engine exists. Do NOT hard-code the 15th.",
+   "fieldname": "default_target_day",
+   "fieldtype": "Int",
+   "label": "Configured Target Day (Optional)"
+  },
+  {
+   "default": "blue",
+   "fieldname": "color_badge",
+   "fieldtype": "Select",
+   "label": "Badge Color",
+   "options": "blue\ngreen\norange\npurple\ngrey"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "Compliance Service Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "service_name"
+}

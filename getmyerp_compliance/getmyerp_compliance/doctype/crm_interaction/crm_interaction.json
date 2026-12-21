@@ -1,0 +1,245 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "consultancy_company",
+  "establishment",
+  "customer",
+  "monthly_tracker",
+  "service_type",
+  "column_break_meta",
+  "interaction_type",
+  "direction",
+  "interaction_on",
+  "contact_person",
+  "assigned_to",
+  "outcome",
+  "is_client_deferral",
+  "content_section",
+  "summary",
+  "details",
+  "followup_section",
+  "next_action",
+  "next_follow_up_date",
+  "create_todo",
+  "column_break_attach",
+  "evidence_attachment"
+ ],
+ "fields": [
+  {
+   "default": "INT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "INT-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Consultancy Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "establishment",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Establishment",
+   "options": "Compliance Establishment",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "establishment.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "monthly_tracker",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Monthly Tracker",
+   "options": "CRM Monthly Tracker"
+  },
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Service Type",
+   "options": "Compliance Service Type"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Phone Call",
+   "fieldname": "interaction_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Interaction Type",
+   "options": "Phone Call\nWhatsApp Note\nEmail\nClient Remark\nMeeting\nDSC Follow-up\nInternal Note\nDeferral Notice",
+   "reqd": 1
+  },
+  {
+   "default": "Outbound",
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Outbound\nInbound\nInternal"
+  },
+  {
+   "default": "Now",
+   "fieldname": "interaction_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Interaction On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Link",
+   "label": "Contact Person",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Assigned Staff",
+   "options": "User"
+  },
+  {
+   "default": "Info Logged",
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Outcome",
+   "options": "List Promised\nList Received\nClient Deferred\nPayment Reported\nFollow-up Required\nEscalated\nNo Response\nInfo Logged"
+  },
+  {
+   "default": "0",
+   "description": "Marks client deferral for Owner Command Center repeat-deferral risk tracking.",
+   "fieldname": "is_client_deferral",
+   "fieldtype": "Check",
+   "label": "Client Deferral"
+  },
+  {
+   "fieldname": "content_section",
+   "fieldtype": "Section Break",
+   "label": "Interaction Summary"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Summary",
+   "reqd": 1
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Small Text",
+   "label": "Details / Client Remarks"
+  },
+  {
+   "fieldname": "followup_section",
+   "fieldtype": "Section Break",
+   "label": "Next Follow-up & Evidence"
+  },
+  {
+   "fieldname": "next_action",
+   "fieldtype": "Data",
+   "label": "Next Action"
+  },
+  {
+   "fieldname": "next_follow_up_date",
+   "fieldtype": "Date",
+   "label": "Next Follow-up Date"
+  },
+  {
+   "default": "0",
+   "description": "Optionally create a native Frappe ToDo linked to this interaction.",
+   "fieldname": "create_todo",
+   "fieldtype": "Check",
+   "label": "Create Native ToDo"
+  },
+  {
+   "fieldname": "column_break_attach",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence_attachment",
+   "fieldtype": "Attach",
+   "label": "Evidence Attachment (Private)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "CRM Interaction",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "interaction_on",
+ "sort_order": "DESC",
+ "states": []
+}

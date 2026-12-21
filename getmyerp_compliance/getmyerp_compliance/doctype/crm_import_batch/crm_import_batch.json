@@ -1,0 +1,226 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "consultancy_company",
+  "batch_title",
+  "source_file",
+  "source_checksum",
+  "column_break_state",
+  "status",
+  "total_rows",
+  "valid_rows",
+  "error_rows",
+  "imported_rows",
+  "approval_section",
+  "mapping_approved_by",
+  "mapping_approved_on",
+  "approval_remarks",
+  "column_break_commit",
+  "committed_by",
+  "committed_on",
+  "json_section",
+  "ambiguous_columns_json",
+  "mapping_json",
+  "preview_json",
+  "validation_errors_json"
+ ],
+ "fields": [
+  {
+   "default": "IMP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "IMP-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "label": "Consultancy Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "batch_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Batch Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_file",
+   "fieldtype": "Attach",
+   "label": "Source Workbook (Private CSV/XLSX)",
+   "reqd": 1
+  },
+  {
+   "description": "SHA-256 checksum of source file to prevent silent swaps before commit.",
+   "fieldname": "source_checksum",
+   "fieldtype": "Data",
+   "label": "Source SHA-256 Checksum",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_state",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nPreviewed\nMapping Ambiguous\nValidated\nApproved\nCommitted\nFailed\nRejected",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_rows",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Rows",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "valid_rows",
+   "fieldtype": "Int",
+   "label": "Valid Rows",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "error_rows",
+   "fieldtype": "Int",
+   "label": "Error Rows",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "imported_rows",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Imported Rows",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Mapping Approval Gate"
+  },
+  {
+   "fieldname": "mapping_approved_by",
+   "fieldtype": "Link",
+   "label": "Mapping Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mapping_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Mapping Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_remarks",
+   "fieldtype": "Small Text",
+   "label": "Approval Remarks"
+  },
+  {
+   "fieldname": "column_break_commit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "committed_by",
+   "fieldtype": "Link",
+   "label": "Committed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "committed_on",
+   "fieldtype": "Datetime",
+   "label": "Committed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "json_section",
+   "fieldtype": "Section Break",
+   "label": "Preview, Ambiguity Flags & Row Errors"
+  },
+  {
+   "description": "Auto-detected ambiguous columns (e.g. duplicate ESIC LOGIN ID headings or unknown SARO column). Must be resolved before commit.",
+   "fieldname": "ambiguous_columns_json",
+   "fieldtype": "Code",
+   "label": "Ambiguous Columns (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mapping_json",
+   "fieldtype": "Code",
+   "label": "Approved Column Mapping (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "preview_json",
+   "fieldtype": "Code",
+   "label": "Sample Preview Rows (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "validation_errors_json",
+   "fieldtype": "Code",
+   "label": "Row-Level Validation Errors (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "CRM Import Batch",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

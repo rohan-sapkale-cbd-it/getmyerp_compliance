@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "service_type",
+  "registration_code",
+  "sub_code_or_branch",
+  "status",
+  "column_break_dates",
+  "registration_date",
+  "effective_from",
+  "effective_to",
+  "regional_office",
+  "section_portal_meta",
+  "has_portal_login",
+  "portal_reference_label",
+  "source_legacy_column",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Service Type",
+   "options": "Compliance Service Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "registration_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Registration / Employer Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sub_code_or_branch",
+   "fieldtype": "Data",
+   "label": "Sub-code / Branch Ref"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nApplied\nSuspended\nSurrendered\nInactive",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "registration_date",
+   "fieldtype": "Date",
+   "label": "Registration Date"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective To"
+  },
+  {
+   "fieldname": "regional_office",
+   "fieldtype": "Data",
+   "label": "Regional / Sub-Regional Office"
+  },
+  {
+   "fieldname": "section_portal_meta",
+   "fieldtype": "Section Break",
+   "label": "Non-Secret Portal Reference & Migration"
+  },
+  {
+   "default": "0",
+   "description": "Indicator only. Never store portal passwords or PINs in Phase 1 DocTypes.",
+   "fieldname": "has_portal_login",
+   "fieldtype": "Check",
+   "label": "Portal Login Exists"
+  },
+  {
+   "description": "Non-sensitive label only (e.g. 'Primary ESIC Employer Login'). Never store credentials.",
+   "fieldname": "portal_reference_label",
+   "fieldtype": "Data",
+   "label": "Portal Reference Label (No Secrets)"
+  },
+  {
+   "description": "Tracks which source spreadsheet column populated this row (e.g. ESIC LOGIN ID #1 vs #2).",
+   "fieldname": "source_legacy_column",
+   "fieldtype": "Data",
+   "label": "Legacy Source Column"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "Establishment Registration",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

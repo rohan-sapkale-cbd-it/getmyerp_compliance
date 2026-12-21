@@ -1,0 +1,23 @@
+[project]
+name = "getmyerp_compliance"
+version = "0.0.1"
+authors = [
+    { name = "CBD IT Solutions Pvt. Ltd.", email = "admin@cbditsolutions.com" }
+]
+description = "GetmyERP Payroll & Statutory Compliance Operations CRM (Phase 1) for Frappe/ERPNext v16"
+requires-python = ">=3.14"
+readme = "README.md"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["getmyerp_compliance*"]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"

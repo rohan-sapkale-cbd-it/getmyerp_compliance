@@ -1,0 +1,217 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "consultancy_company",
+  "establishment",
+  "customer",
+  "service_type",
+  "registration_code_ref",
+  "column_break_schedule",
+  "status",
+  "frequency",
+  "effective_from",
+  "effective_to",
+  "target_day_of_month",
+  "auto_generate_tracker",
+  "assignment_section",
+  "assigned_processor",
+  "column_break_assign",
+  "backup_processor",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "SUB-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SUB-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Consultancy Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "establishment",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Establishment",
+   "options": "Compliance Establishment",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "establishment.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Service Type",
+   "options": "Compliance Service Type",
+   "reqd": 1
+  },
+  {
+   "description": "Optional specific PF/ESIC registration code from the Establishment record.",
+   "fieldname": "registration_code_ref",
+   "fieldtype": "Data",
+   "label": "Registration Code Ref"
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nPaused\nEnded",
+   "reqd": 1
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Frequency",
+   "options": "Monthly\nQuarterly\nHalf-Yearly\nAnnual",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To"
+  },
+  {
+   "description": "Optional client target day (1-28). Leave blank to avoid hard-coding the 15th.",
+   "fieldname": "target_day_of_month",
+   "fieldtype": "Int",
+   "label": "Configured Target Day (Optional)"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_generate_tracker",
+   "fieldtype": "Check",
+   "label": "Auto-Generate Monthly Tracker"
+  },
+  {
+   "fieldname": "assignment_section",
+   "fieldtype": "Section Break",
+   "label": "Service Processor Assignment"
+  },
+  {
+   "fieldname": "assigned_processor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned Processor",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_assign",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "backup_processor",
+   "fieldtype": "Link",
+   "label": "Backup Processor",
+   "options": "User"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "CRM Monthly Tracker",
+   "link_fieldname": "subscription"
+  }
+ ],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "Compliance Service Subscription",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "establishment,customer,service_type,registration_code_ref,assigned_processor",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

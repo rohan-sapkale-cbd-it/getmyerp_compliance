@@ -1,0 +1,3 @@
+Customer,Establishment Name,Branch Name,City,State,PF Code,ESIC Code,ESIC LOGIN ID,ESIC LOGIN ID,SARO,Referred By,Invoice Bill To,Invoice Send Via,DSC Signatory,DSC Expiry,Remarks
+Apex Components,Apex Components - Unit 1,HQ,Raipur,Chhattisgarh,PF-DEMO-101,ESIC-DEMO-101,LOGIN-A1,LOGIN-A2,UNKNOWN-VAL-1,Meridian Advisory,Client,Via CA,Riya Shah,2027-03-29,Demo row with duplicate ESIC LOGIN ID and SARO
+Harbor Textiles,Harbor Textiles - Mill,Plant 1,Nagpur,Maharashtra,PF-DEMO-102,ESIC-DEMO-102,LOGIN-B1,LOGIN-B2,UNKNOWN-VAL-2,Direct,Client,Client Direct,Ajay Verma,2027-01-12,Sanitized sample

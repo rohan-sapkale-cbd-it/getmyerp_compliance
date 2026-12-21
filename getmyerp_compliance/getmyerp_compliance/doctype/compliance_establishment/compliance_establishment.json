@@ -1,0 +1,431 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "naming_series",
+  "consultancy_company",
+  "customer",
+  "establishment_name",
+  "branch_name",
+  "column_break_identity",
+  "status",
+  "is_pilot_cohort",
+  "active_member_count",
+  "configured_target_day",
+  "legacy_external_id",
+  "team_section",
+  "assigned_processor",
+  "backup_processor",
+  "column_break_team",
+  "team_manager",
+  "primary_contact",
+  "address",
+  "location_section",
+  "city",
+  "state",
+  "column_break_loc",
+  "pincode",
+  "remarks",
+  "registrations_tab",
+  "registrations",
+  "dsc_tab",
+  "signatory_dscs",
+  "billing_referral_tab",
+  "ca_disclaimer_html",
+  "client_category",
+  "referred_by",
+  "ca_contact",
+  "column_break_billing",
+  "invoice_bill_to",
+  "bill_to_customer",
+  "invoice_send_via",
+  "ca_commission_section",
+  "ca_commission_model",
+  "ca_commission_rate_note",
+  "column_break_comm",
+  "ca_commission_status",
+  "ca_commission_note",
+  "future_tally_ledger_ref",
+  "storage_tab",
+  "storage_provider_override",
+  "storage_policy"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "default": "EST-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EST-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Consultancy Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "description": "One ERPNext Customer may own multiple Compliance Establishments / Branches.",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "establishment_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Establishment Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Branch / Unit Name"
+  },
+  {
+   "fieldname": "column_break_identity",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nOn Hold\nDormant\nClosed",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "Configurable pilot cohort membership (size controlled in GetmyERP Compliance Settings).",
+   "fieldname": "is_pilot_cohort",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "In Pilot Cohort"
+  },
+  {
+   "default": "0",
+   "description": "Informational headcount only in Phase 1 (member/wage intake arrives in Phase 2).",
+   "fieldname": "active_member_count",
+   "fieldtype": "Int",
+   "label": "Active Member Count (Approx.)"
+  },
+  {
+   "description": "Optional client target day (1-28). Never hard-code the 15th.",
+   "fieldname": "configured_target_day",
+   "fieldtype": "Int",
+   "label": "Configured Target Day (Optional)"
+  },
+  {
+   "description": "Reference ID from legacy workbook or PythonAnywhere CRM for safe migration.",
+   "fieldname": "legacy_external_id",
+   "fieldtype": "Data",
+   "label": "Legacy External ID"
+  },
+  {
+   "fieldname": "team_section",
+   "fieldtype": "Section Break",
+   "label": "Operations Ownership & Contact"
+  },
+  {
+   "fieldname": "assigned_processor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned Processor",
+   "options": "User"
+  },
+  {
+   "fieldname": "backup_processor",
+   "fieldtype": "Link",
+   "label": "Backup Processor",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_team",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "team_manager",
+   "fieldtype": "Link",
+   "label": "Team Manager / Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "primary_contact",
+   "fieldtype": "Link",
+   "label": "Primary Contact",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Link",
+   "label": "Address",
+   "options": "Address"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Location & Remarks"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "column_break_loc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pincode",
+   "fieldtype": "Data",
+   "label": "PIN Code"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "registrations_tab",
+   "fieldtype": "Tab Break",
+   "label": "Registrations"
+  },
+  {
+   "fieldname": "registrations",
+   "fieldtype": "Table",
+   "label": "Statutory Registrations (1:N)",
+   "options": "Establishment Registration"
+  },
+  {
+   "fieldname": "dsc_tab",
+   "fieldtype": "Tab Break",
+   "label": "Signatories & DSC"
+  },
+  {
+   "fieldname": "signatory_dscs",
+   "fieldtype": "Table",
+   "label": "Authorized Signatories & DSCs",
+   "options": "Establishment Signatory DSC"
+  },
+  {
+   "fieldname": "billing_referral_tab",
+   "fieldtype": "Tab Break",
+   "label": "CA Referral & Billing Notes"
+  },
+  {
+   "fieldname": "ca_disclaimer_html",
+   "fieldtype": "HTML",
+   "label": "Phase 1 Disclaimer",
+   "options": "<div class=\"alert alert-info\" style=\"margin-bottom:12px;\"><b>Phase 1 CRM metadata only:</b> Invoice routing (<code>invoice_send_via</code>) is separate from legal bill-to (<code>invoice_bill_to</code>). Commission fields create <b>zero accounting postings</b> in Phase 1; authoritative agreements and Tally vouchers arrive in Phase 3.</div>"
+  },
+  {
+   "default": "Direct",
+   "fieldname": "client_category",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Client Category",
+   "options": "Direct\nCA Referred\nGroup Branch\nConsultant\nOther"
+  },
+  {
+   "fieldname": "referred_by",
+   "fieldtype": "Data",
+   "label": "Referred By (CA / Partner Name)"
+  },
+  {
+   "fieldname": "ca_contact",
+   "fieldtype": "Link",
+   "label": "CA Contact",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "column_break_billing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Client",
+   "description": "Legal entity billed. Never equate with invoice routing channel.",
+   "fieldname": "invoice_bill_to",
+   "fieldtype": "Select",
+   "label": "Invoice Bill To (Legal)",
+   "options": "Client\nCA\nGroup Parent\nOther"
+  },
+  {
+   "fieldname": "bill_to_customer",
+   "fieldtype": "Link",
+   "label": "Bill-To Customer (if different)",
+   "options": "Customer"
+  },
+  {
+   "default": "Client Direct",
+   "description": "Delivery routing only (e.g. invoice client, send copy via CA).",
+   "fieldname": "invoice_send_via",
+   "fieldtype": "Select",
+   "label": "Invoice Send Via (Routing)",
+   "options": "Client Direct\nVia CA\nEmail Both\nWhatsApp Approved Only\nPortal Future"
+  },
+  {
+   "fieldname": "ca_commission_section",
+   "fieldtype": "Section Break",
+   "label": "CA Commission Metadata (CRM Only — No P1 Postings)"
+  },
+  {
+   "default": "None",
+   "fieldname": "ca_commission_model",
+   "fieldtype": "Select",
+   "label": "CA Commission Model",
+   "options": "None\nFixed\nPercentage"
+  },
+  {
+   "fieldname": "ca_commission_rate_note",
+   "fieldtype": "Data",
+   "label": "Commission Rate / Fixed Note"
+  },
+  {
+   "fieldname": "column_break_comm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Due",
+   "fieldname": "ca_commission_status",
+   "fieldtype": "Select",
+   "label": "CA Commission Status (Info)",
+   "options": "Not Due\nAccrued\nPaid\nPart Paid"
+  },
+  {
+   "fieldname": "ca_commission_note",
+   "fieldtype": "Small Text",
+   "label": "CA Commission Note"
+  },
+  {
+   "description": "Optional placeholder for Phase 3 Tally ledger mapping.",
+   "fieldname": "future_tally_ledger_ref",
+   "fieldtype": "Data",
+   "label": "Future Tally Ledger Reference"
+  },
+  {
+   "fieldname": "storage_tab",
+   "fieldtype": "Tab Break",
+   "label": "Document Storage"
+  },
+  {
+   "default": "Use Policy Default",
+   "fieldname": "storage_provider_override",
+   "fieldtype": "Select",
+   "label": "Storage Provider Override",
+   "options": "Use Policy Default\nManaged Server\nOneDrive Future"
+  },
+  {
+   "fieldname": "storage_policy",
+   "fieldtype": "Link",
+   "label": "Document Storage Policy",
+   "options": "Document Storage Policy"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Compliance Service Subscription",
+   "link_fieldname": "establishment"
+  },
+  {
+   "link_doctype": "CRM Monthly Tracker",
+   "link_fieldname": "establishment"
+  },
+  {
+   "link_doctype": "CRM Interaction",
+   "link_fieldname": "establishment"
+  },
+  {
+   "link_doctype": "CRM Alert Log",
+   "link_fieldname": "establishment"
+  }
+ ],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "Compliance Establishment",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "establishment_name,customer,branch_name,city,assigned_processor",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "establishment_name"
+}

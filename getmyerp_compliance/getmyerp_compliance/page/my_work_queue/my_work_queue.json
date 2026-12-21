@@ -1,0 +1,22 @@
+{
+ "creation": "2026-12-21 11:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "my-work-queue",
+ "owner": "Administrator",
+ "page_name": "my-work-queue",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Compliance Owner" },
+  { "role": "Compliance Manager" },
+  { "role": "Compliance Processor" },
+  { "role": "Compliance Auditor" }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "My Work Queue"
+}

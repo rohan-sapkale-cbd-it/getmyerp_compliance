@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "autoname": "field:policy_name",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_name",
+  "is_default",
+  "provider",
+  "visibility",
+  "column_break_limits",
+  "retention_days",
+  "max_file_size_mb",
+  "allowed_extensions",
+  "onedrive_section",
+  "onedrive_tenant_configured",
+  "onedrive_folder_prefix",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Policy Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Default Policy"
+  },
+  {
+   "default": "Managed Server",
+   "description": "Phase 1 default is private Frappe Files on CBD IT-managed server. OneDrive connector is gated for future phases.",
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Storage Provider",
+   "options": "Managed Server\nOneDrive Future",
+   "reqd": 1
+  },
+  {
+   "default": "Private Only",
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Visibility",
+   "options": "Private Only\nRole Restricted",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_limits",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2555",
+   "description": "Default 2555 days (~7 years) for statutory records retention.",
+   "fieldname": "retention_days",
+   "fieldtype": "Int",
+   "label": "Retention Period (Days)"
+  },
+  {
+   "default": "25",
+   "fieldname": "max_file_size_mb",
+   "fieldtype": "Int",
+   "label": "Max File Size (MB)"
+  },
+  {
+   "default": "pdf,xlsx,xls,csv,png,jpg,jpeg,doc,docx",
+   "fieldname": "allowed_extensions",
+   "fieldtype": "Data",
+   "label": "Allowed Extensions (comma-separated)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "onedrive_section",
+   "fieldtype": "Section Break",
+   "label": "OneDrive Future Connector (Gated)"
+  },
+  {
+   "default": "0",
+   "description": "OAuth/Graph connector must be explicitly provisioned and tenant-authorized. Raw share links are strictly prohibited.",
+   "fieldname": "onedrive_tenant_configured",
+   "fieldtype": "Check",
+   "label": "OneDrive Tenant Authorized",
+   "read_only": 1
+  },
+  {
+   "fieldname": "onedrive_folder_prefix",
+   "fieldtype": "Data",
+   "label": "OneDrive Logical Prefix (Future)"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "Document Storage Policy",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager"
+  },
+  {
+   "read": 1,
+   "role": "Compliance Processor"
+  },
+  {
+   "read": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

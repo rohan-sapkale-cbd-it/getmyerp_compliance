@@ -1,0 +1,437 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "disclaimer_html",
+  "naming_series",
+  "generation_key",
+  "consultancy_company",
+  "establishment",
+  "customer",
+  "subscription",
+  "column_break_header",
+  "service_type",
+  "period",
+  "period_label",
+  "target_date",
+  "assigned_to",
+  "backup_processor",
+  "is_open",
+  "stage_section",
+  "status",
+  "pending_reason",
+  "blocked_details",
+  "column_break_stage_dates",
+  "list_received_on",
+  "challan_ready_on",
+  "payment_reported_on",
+  "receipt_collected_on",
+  "status_updated_on",
+  "status_updated_by",
+  "payment_section",
+  "payment_method",
+  "payment_confirmation",
+  "recovery_status",
+  "column_break_confirm",
+  "confirmation_source",
+  "confirmation_on",
+  "confirmation_by",
+  "confirmation_reference",
+  "client_payment_remark",
+  "followup_section",
+  "next_action",
+  "next_follow_up_date",
+  "last_follow_up_on",
+  "column_break_evidence",
+  "evidence_attachment",
+  "evidence_notes",
+  "future_contract_section",
+  "future_compliance_job_ref",
+  "statutory_engine_locked"
+ ],
+ "fields": [
+  {
+   "fieldname": "disclaimer_html",
+   "fieldtype": "HTML",
+   "label": "Manual Tracking Notice",
+   "options": "<div class=\"alert alert-warning\" style=\"margin-bottom:10px;\"><b>Phase 1 — Manual tracking only:</b> Operational Stage, Payment Responsibility, Payment Confirmation, and Recovery Status are tracked separately. Do <b>not</b> treat these statuses as government payment verification or accounting receivables.</div>"
+  },
+  {
+   "default": "TRK-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "TRK-.YYYY.-.#####"
+  },
+  {
+   "description": "Unique idempotency key: {subscription}::{YYYY-MM}. Guarantees zero duplicate scheduler runs.",
+   "fieldname": "generation_key",
+   "fieldtype": "Data",
+   "label": "Generation Key",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "consultancy_company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Consultancy Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "establishment",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Establishment",
+   "options": "Compliance Establishment",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "establishment.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subscription",
+   "fieldtype": "Link",
+   "label": "Service Subscription",
+   "options": "Compliance Service Subscription",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_header",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "subscription.service_type",
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Service Type",
+   "options": "Compliance Service Type",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "description": "Wage month in YYYY-MM format (e.g. 2026-11).",
+   "fieldname": "period",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Wage Period (YYYY-MM)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_label",
+   "fieldtype": "Data",
+   "label": "Period Label",
+   "read_only": 1
+  },
+  {
+   "description": "Only populated when target day is configured on subscription/establishment/service. Never hard-coded to the 15th.",
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Configured Target Date"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned To",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "backup_processor",
+   "fieldtype": "Link",
+   "label": "Backup Processor",
+   "options": "User"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_open",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Is Open",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stage_section",
+   "fieldtype": "Section Break",
+   "label": "1. Operational Stage (Manual)"
+  },
+  {
+   "default": "Awaiting List",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Operational Stage",
+   "options": "Awaiting List\nList Received\nChallan Ready\nPayment Reported\nReceipt Collected\nBlocked",
+   "reqd": 1
+  },
+  {
+   "description": "Required when Operational Stage is Blocked.",
+   "fieldname": "pending_reason",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Pending / Blocked Reason",
+   "options": "\nList Missing\nClient Deferred\nFunds Awaited\nPortal Issue\nDSC\nCorrection\nOther"
+  },
+  {
+   "depends_on": "eval:doc.status=='Blocked'",
+   "fieldname": "blocked_details",
+   "fieldtype": "Small Text",
+   "label": "Blocked Details"
+  },
+  {
+   "fieldname": "column_break_stage_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "list_received_on",
+   "fieldtype": "Datetime",
+   "label": "List Received On"
+  },
+  {
+   "fieldname": "challan_ready_on",
+   "fieldtype": "Datetime",
+   "label": "Challan Ready On (Manual)"
+  },
+  {
+   "fieldname": "payment_reported_on",
+   "fieldtype": "Datetime",
+   "label": "Payment Reported On"
+  },
+  {
+   "fieldname": "receipt_collected_on",
+   "fieldtype": "Datetime",
+   "label": "Receipt Collected On"
+  },
+  {
+   "fieldname": "status_updated_on",
+   "fieldtype": "Datetime",
+   "label": "Status Last Updated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_updated_by",
+   "fieldtype": "Link",
+   "label": "Status Last Updated By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_section",
+   "fieldtype": "Section Break",
+   "label": "2. Payment Responsibility, Confirmation & Recovery (CRM Only)"
+  },
+  {
+   "default": "Unknown",
+   "description": "Who pays — NOT a payment verification flag.",
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Payment Responsibility",
+   "options": "Unknown\nClient Self Pay\nConsultant Paid",
+   "reqd": 1
+  },
+  {
+   "default": "Not Confirmed",
+   "description": "Manual confirmation tracking only. Creates zero accounting postings.",
+   "fieldname": "payment_confirmation",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Payment Confirmation",
+   "options": "Not Confirmed\nClient Confirmed\nReceipt Seen\nNeeds Reconciliation",
+   "reqd": 1
+  },
+  {
+   "default": "Not Applicable",
+   "description": "Informational only in Phase 1; authoritative fund ledger arrives in Phase 3.",
+   "fieldname": "recovery_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Recovery Status (Info Only)",
+   "options": "Not Applicable\nTo Recover\nPartly Recovered\nRecovered\nExcess Held",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_confirm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "How confirmation was received (e.g. Client Email, Phone Call, Receipt Copy).",
+   "fieldname": "confirmation_source",
+   "fieldtype": "Data",
+   "label": "Confirmation Source"
+  },
+  {
+   "fieldname": "confirmation_on",
+   "fieldtype": "Datetime",
+   "label": "Confirmed On"
+  },
+  {
+   "fieldname": "confirmation_by",
+   "fieldtype": "Link",
+   "label": "Confirmed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "description": "Manual reference note only (not a verified bank/portal TRRN).",
+   "fieldname": "confirmation_reference",
+   "fieldtype": "Data",
+   "label": "Confirmation Reference"
+  },
+  {
+   "fieldname": "client_payment_remark",
+   "fieldtype": "Small Text",
+   "label": "Client Payment Remark"
+  },
+  {
+   "fieldname": "followup_section",
+   "fieldtype": "Section Break",
+   "label": "3. Follow-up & Private Evidence"
+  },
+  {
+   "fieldname": "next_action",
+   "fieldtype": "Data",
+   "label": "Next Action"
+  },
+  {
+   "fieldname": "next_follow_up_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Next Follow-up Date"
+  },
+  {
+   "fieldname": "last_follow_up_on",
+   "fieldtype": "Datetime",
+   "label": "Last Follow-up On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_evidence",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Uploaded files are enforced as private Frappe Files under Document Storage Policy.",
+   "fieldname": "evidence_attachment",
+   "fieldtype": "Attach",
+   "label": "Manual Evidence Attachment (Private)"
+  },
+  {
+   "fieldname": "evidence_notes",
+   "fieldtype": "Small Text",
+   "label": "Evidence Notes"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "future_contract_section",
+   "fieldtype": "Section Break",
+   "label": "Phase 2+ Extension Contract"
+  },
+  {
+   "description": "0..1 link reserved for Phase 2 Compliance Job (preserves CRM history when statutory engine is installed).",
+   "fieldname": "future_compliance_job_ref",
+   "fieldtype": "Data",
+   "label": "Future Compliance Job Reference",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "statutory_engine_locked",
+   "fieldtype": "Check",
+   "label": "Locked by Statutory Engine (P2+)",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "CRM Interaction",
+   "link_fieldname": "monthly_tracker"
+  },
+  {
+   "link_doctype": "CRM Assignment Event",
+   "link_fieldname": "monthly_tracker"
+  },
+  {
+   "link_doctype": "CRM Alert Log",
+   "link_fieldname": "monthly_tracker"
+  }
+ ],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "CRM Monthly Tracker",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Processor",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Compliance Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "establishment,customer,service_type,period,assigned_to,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

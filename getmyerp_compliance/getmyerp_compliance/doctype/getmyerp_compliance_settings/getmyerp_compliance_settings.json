@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "default_consultancy_company",
+  "default_storage_policy",
+  "column_break_pilot",
+  "pilot_cohort_size",
+  "operations_team_size_hint",
+  "scheduler_section",
+  "enable_auto_tracker_scheduler",
+  "enable_dsc_alerts",
+  "dsc_alert_windows",
+  "column_break_reminders",
+  "enable_followup_reminders",
+  "enable_owner_daily_digest",
+  "owner_digest_recipients",
+  "channels_section",
+  "enable_email_channel",
+  "enable_raven_adapter",
+  "raven_channel_name",
+  "column_break_wa",
+  "enable_whatsapp_adapter",
+  "whatsapp_provider_approved"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Consultancy & Storage Defaults"
+  },
+  {
+   "fieldname": "default_consultancy_company",
+   "fieldtype": "Link",
+   "label": "Default Consultancy Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_storage_policy",
+   "fieldtype": "Link",
+   "label": "Default Storage Policy",
+   "options": "Document Storage Policy"
+  },
+  {
+   "fieldname": "column_break_pilot",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20",
+   "description": "Configurable pilot cohort size (suggested 20 sanitized establishments; not hard-coded).",
+   "fieldname": "pilot_cohort_size",
+   "fieldtype": "Int",
+   "label": "Pilot Cohort Size"
+  },
+  {
+   "default": "6",
+   "fieldname": "operations_team_size_hint",
+   "fieldtype": "Int",
+   "label": "Operations Team Size Hint"
+  },
+  {
+   "fieldname": "scheduler_section",
+   "fieldtype": "Section Break",
+   "label": "Schedulers & Alerts"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_auto_tracker_scheduler",
+   "fieldtype": "Check",
+   "label": "Enable Auto Monthly Tracker Scheduler"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_dsc_alerts",
+   "fieldtype": "Check",
+   "label": "Enable DSC Expiry Alerts"
+  },
+  {
+   "default": "30,15,7",
+   "description": "Comma-separated expiry reminder days (default: 30,15,7).",
+   "fieldname": "dsc_alert_windows",
+   "fieldtype": "Data",
+   "label": "DSC Alert Windows (Days)"
+  },
+  {
+   "fieldname": "column_break_reminders",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_followup_reminders",
+   "fieldtype": "Check",
+   "label": "Enable Follow-up Reminders"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_owner_daily_digest",
+   "fieldtype": "Check",
+   "label": "Enable Owner Daily Digest"
+  },
+  {
+   "description": "Comma-separated User emails receiving daily digest when enabled.",
+   "fieldname": "owner_digest_recipients",
+   "fieldtype": "Small Text",
+   "label": "Owner Digest Recipients"
+  },
+  {
+   "fieldname": "channels_section",
+   "fieldtype": "Section Break",
+   "label": "Notification Adapter Channels"
+  },
+  {
+   "default": "0",
+   "description": "Enable email delivery via configured Frappe Email Account in addition to in-app Notification Log.",
+   "fieldname": "enable_email_channel",
+   "fieldtype": "Check",
+   "label": "Enable Frappe Email Channel"
+  },
+  {
+   "default": "0",
+   "description": "Optional internal collaboration channel. Only used when the Raven app is installed on this bench.",
+   "fieldname": "enable_raven_adapter",
+   "fieldtype": "Check",
+   "label": "Enable Raven Adapter (if installed)"
+  },
+  {
+   "fieldname": "raven_channel_name",
+   "fieldtype": "Data",
+   "label": "Raven Channel Name"
+  },
+  {
+   "fieldname": "column_break_wa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Gated in Phase 1 until provider approval and client opt-in consent review.",
+   "fieldname": "enable_whatsapp_adapter",
+   "fieldtype": "Check",
+   "label": "Enable External WhatsApp Adapter"
+  },
+  {
+   "default": "0",
+   "fieldname": "whatsapp_provider_approved",
+   "fieldtype": "Check",
+   "label": "WhatsApp Provider & Consent Approved",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-21 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "GetmyERP Compliance",
+ "name": "GetmyERP Compliance Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Compliance Owner",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Compliance Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
