@@ -5,7 +5,9 @@ app_description = "GetmyERP Payroll & Statutory Compliance Operations CRM (Phase
 app_email = "admin@cbditsolutions.com"
 app_license = "mit"
 
-required_apps = ["frappe", "erpnext"]
+# Matches CBD Automation / Field Sales v16 hooks conventions.
+# Frappe & ERPNext v16 dependencies are declared in pyproject.toml under
+# [tool.bench.frappe-dependencies] (avoiding older Pilot validator bugs with required_apps).
 
 # Lifecycle hooks (aligned with CBD Automation Frappe v16 conventions)
 after_install = "getmyerp_compliance.setup.install.after_install"
