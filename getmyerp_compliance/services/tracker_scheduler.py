@@ -279,25 +279,73 @@ def reassign_trackers(
             }
         )
 
+    notif_results = []
+    target_full_name = frappe.db.get_value("User", target_user, "full_name") or target_user
+    actor_name = frappe.db.get_value("User", actor, "full_name") or actor
+
     if moved:
-        send_event(
+        est_ids = list({m["establishment"] for m in moved if m.get("establishment")})
+        est_name_map = {}
+        if est_ids:
+            for e in frappe.get_all(
+                "Compliance Establishment",
+                filters={"name": ["in", est_ids]},
+                fields=["name", "establishment_name"],
+            ):
+                est_name_map[e.name] = e.establishment_name or e.name
+
+        list_items = "".join(
+            f"<li><b>{frappe.utils.escape_html(est_name_map.get(m['establishment'], m['establishment']))}</b> "
+            f"— {frappe.utils.escape_html(m['service_type'])} ({frappe.utils.escape_html(m['period'])}) "
+            f"[{frappe.utils.escape_html(m['tracker'])}]</li>"
+            for m in moved[:20]
+        )
+        more_note = f"<p><small>...and {len(moved) - 20} more tracker(s).</small></p>" if len(moved) > 20 else ""
+        msg_html = (
+            f"<p><b>{frappe.utils.escape_html(actor_name)}</b> reassigned "
+            f"<b>{len(moved)}</b> open compliance tracker(s) to you "
+            f"(<b>{frappe.utils.escape_html(event_type)}</b> · Batch: <code>{frappe.utils.escape_html(batch_ref)}</code>).</p>"
+            f"<p><b>Reason:</b> {frappe.utils.escape_html(reason)}</p>"
+            f"<ul style='margin-top:6px;padding-left:18px;'>{list_items}</ul>"
+            f"{more_note}"
+            f"<p style='margin-top:8px;'><a href='/app/my-work-queue'>Open My Work Queue →</a></p>"
+        )
+
+        notif_results = send_event(
             dedupe_key=f"REASSIGN::{batch_ref}::{target_user}",
             event_type="Bulk Reassignment" if len(moved) > 1 else "New Assignment",
             recipient_user=target_user,
             subject=_("{0} compliance tracker(s) assigned to you ({1})").format(len(moved), batch_ref),
-            message=_("{0} assigned {1} open tracker(s) to you. Reason: {2}").format(
-                actor, len(moved), reason
-            ),
+            message=msg_html,
             consultancy_company=trackers[0].consultancy_company,
             establishment=trackers[0].establishment,
             monthly_tracker=trackers[0].name,
             metadata={"batch_reference": batch_ref, "count": len(moved), "trackers": [m["tracker"] for m in moved]},
         )
 
+        # Trigger live bell-icon refresh for the reassigned user if online
+        try:
+            frappe.publish_realtime("notification", user=target_user)
+            frappe.publish_realtime(
+                "msgprint",
+                {
+                    "message": _(
+                        "{0} assigned {1} open compliance tracker(s) to you (Batch: {2}). Reason: {3}"
+                    ).format(actor_name, len(moved), batch_ref, reason),
+                    "title": _("New Compliance Handover Assigned"),
+                    "indicator": "blue",
+                },
+                user=target_user,
+            )
+        except Exception:
+            pass
+
     return {
         "batch_reference": batch_ref,
         "reassigned_count": len(moved),
         "target_user": target_user,
+        "target_user_full_name": target_full_name,
+        "notifications": notif_results,
         "moved": moved,
     }
 

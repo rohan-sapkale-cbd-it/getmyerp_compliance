@@ -46,10 +46,26 @@ frappe.ui.form.on("CRM Monthly Tracker", {
                                     reason: values.reason,
                                     event_type: "Reassignment",
                                 },
-                                callback() {
+                                callback(r) {
                                     d.hide();
                                     frm.reload_doc();
-                                    frappe.show_alert({ message: __("Tracker reassigned and logged."), indicator: "green" });
+                                    const res = r.message || {};
+                                    const targetLabel = res.target_user_full_name
+                                        ? `${frappe.utils.escape_html(res.target_user_full_name)} (${frappe.utils.escape_html(res.target_user || values.target_user)})`
+                                        : frappe.utils.escape_html(res.target_user || values.target_user);
+                                    const notifTxt = (res.notifications || [])
+                                        .map((n) => `${frappe.utils.escape_html(n.channel)}: ${frappe.utils.escape_html(n.status)}`)
+                                        .join(", ");
+                                    frappe.msgprint({
+                                        title: __("Tracker Reassigned"),
+                                        indicator: res.reassigned_count ? "green" : "orange",
+                                        message: res.reassigned_count
+                                            ? __(
+                                                "Reassigned to <b>{0}</b> (Batch: <code>{1}</code>).<br>Notification: {2}",
+                                                [targetLabel, frappe.utils.escape_html(res.batch_reference || ""), notifTxt || __("Sent")]
+                                            )
+                                            : __("Tracker is already assigned to {0}.", [targetLabel]),
+                                    });
                                 },
                             });
                         },
