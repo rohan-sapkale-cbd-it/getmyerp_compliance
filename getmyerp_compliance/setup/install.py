@@ -114,6 +114,48 @@ def seed_storage_policies() -> None:
             frappe.get_doc({"doctype": "Document Storage Policy", **spec}).insert(ignore_permissions=True)
 
 
+STATUTORY_RULE_SETS = [
+    {
+        "rule_code": "EPF-2026",
+        "service_type": "PF",
+        "is_active": 1,
+        "effective_from": "2026-04-01",
+        "wage_ceiling": 15000,
+        "employee_rate_pct": 12.0,
+        "employer_epf_rate_pct": 3.67,
+        "employer_eps_rate_pct": 8.33,
+        "edli_rate_pct": 0.50,
+        "admin_charge_rate_pct": 0.50,
+        "min_admin_charge": 500,
+        "due_day_of_month": 15,
+        "notes": "Seeded default configurable EPF statutory rule set. Verify before production filing.",
+    },
+    {
+        "rule_code": "ESIC-2026",
+        "service_type": "ESIC",
+        "is_active": 1,
+        "effective_from": "2026-04-01",
+        "wage_ceiling": 21000,
+        "employee_rate_pct": 0.75,
+        "employer_epf_rate_pct": 3.25,
+        "employer_eps_rate_pct": 0.0,
+        "edli_rate_pct": 0.0,
+        "admin_charge_rate_pct": 0.0,
+        "min_admin_charge": 0,
+        "due_day_of_month": 15,
+        "notes": "Seeded default configurable ESIC statutory rule set. Verify before production filing.",
+    },
+]
+
+
+def seed_statutory_rules() -> None:
+    if not frappe.db.exists("DocType", "Statutory Rule Set"):
+        return
+    for spec in STATUTORY_RULE_SETS:
+        if not frappe.db.exists("Statutory Rule Set", spec["rule_code"]):
+            frappe.get_doc({"doctype": "Statutory Rule Set", **spec}).insert(ignore_permissions=True)
+
+
 def seed_settings() -> None:
     if not frappe.db.exists("DocType", "GetmyERP Compliance Settings"):
         return
@@ -150,6 +192,7 @@ def bootstrap() -> None:
     ensure_roles()
     seed_service_types()
     seed_storage_policies()
+    seed_statutory_rules()
     seed_settings()
 
 

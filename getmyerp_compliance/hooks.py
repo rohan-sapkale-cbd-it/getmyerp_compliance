@@ -36,6 +36,10 @@ permission_query_conditions = {
     "CRM Interaction": "getmyerp_compliance.getmyerp_compliance.permissions.interaction_query_conditions",
     "CRM Alert Log": "getmyerp_compliance.getmyerp_compliance.permissions.alert_log_query_conditions",
     "CRM Import Batch": "getmyerp_compliance.getmyerp_compliance.permissions.import_batch_query_conditions",
+    "Compliance Job": "getmyerp_compliance.getmyerp_compliance.permissions.compliance_job_query_conditions",
+    "Compliance Fund Entry": "getmyerp_compliance.getmyerp_compliance.permissions.fund_entry_query_conditions",
+    "Billing Agreement": "getmyerp_compliance.getmyerp_compliance.permissions.billing_agreement_query_conditions",
+    "CA Commission Entry": "getmyerp_compliance.getmyerp_compliance.permissions.ca_commission_query_conditions",
 }
 
 has_permission = {
@@ -46,6 +50,10 @@ has_permission = {
     "CRM Interaction": "getmyerp_compliance.getmyerp_compliance.permissions.interaction_has_permission",
     "CRM Alert Log": "getmyerp_compliance.getmyerp_compliance.permissions.alert_log_has_permission",
     "CRM Import Batch": "getmyerp_compliance.getmyerp_compliance.permissions.import_batch_has_permission",
+    "Compliance Job": "getmyerp_compliance.getmyerp_compliance.permissions.compliance_job_has_permission",
+    "Compliance Fund Entry": "getmyerp_compliance.getmyerp_compliance.permissions.fund_entry_has_permission",
+    "Billing Agreement": "getmyerp_compliance.getmyerp_compliance.permissions.billing_agreement_has_permission",
+    "CA Commission Entry": "getmyerp_compliance.getmyerp_compliance.permissions.ca_commission_has_permission",
 }
 
 # Block unauthorized direct download of private files attached to restricted compliance docs

@@ -344,3 +344,60 @@ def import_batch_has_permission(doc, ptype="read", user=None):
     if is_compliance_auditor(user):
         return ptype == "read"
     return False
+
+
+def _est_scoped_query(table: str, user=None) -> str:
+    user = user or frappe.session.user
+    comp_clause = _company_sql_clause(table, user)
+    if can_view_all_establishments(user):
+        return comp_clause
+    est_list = get_accessible_establishments(user) or []
+    if not est_list:
+        return "1=0"
+    escaped = ", ".join(frappe.db.escape(e) for e in est_list)
+    scope = f"`{table}`.`establishment` IN ({escaped})"
+    return f"({comp_clause} AND {scope})" if comp_clause else scope
+
+
+def _est_scoped_has_perm(doc, ptype="read", user=None) -> bool:
+    user = user or frappe.session.user
+    if not _doc_company_allowed(doc, user):
+        return False
+    if is_compliance_manager(user):
+        return True
+    if is_compliance_auditor(user):
+        return ptype == "read"
+    est_list = get_accessible_establishments(user) or []
+    return getattr(doc, "establishment", None) in est_list
+
+
+def compliance_job_query_conditions(user=None):
+    return _est_scoped_query("tabCompliance Job", user)
+
+
+def compliance_job_has_permission(doc, ptype="read", user=None):
+    return _est_scoped_has_perm(doc, ptype, user)
+
+
+def fund_entry_query_conditions(user=None):
+    return _est_scoped_query("tabCompliance Fund Entry", user)
+
+
+def fund_entry_has_permission(doc, ptype="read", user=None):
+    return _est_scoped_has_perm(doc, ptype, user)
+
+
+def billing_agreement_query_conditions(user=None):
+    return _est_scoped_query("tabBilling Agreement", user)
+
+
+def billing_agreement_has_permission(doc, ptype="read", user=None):
+    return _est_scoped_has_perm(doc, ptype, user)
+
+
+def ca_commission_query_conditions(user=None):
+    return _est_scoped_query("tabCA Commission Entry", user)
+
+
+def ca_commission_has_permission(doc, ptype="read", user=None):
+    return _est_scoped_has_perm(doc, ptype, user)
