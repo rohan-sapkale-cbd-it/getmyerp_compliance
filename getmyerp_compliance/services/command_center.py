@@ -631,3 +631,42 @@ def log_quick_interaction(
     )
     doc.insert()
     return {"name": doc.name}
+
+
+@frappe.whitelist()
+def get_frontend_bootstrap() -> dict:
+    """Return safe dropdown/bootstrap data for the Vue 3 SPA."""
+    user = frappe.session.user
+    users = frappe.get_all(
+        "User",
+        filters={"enabled": 1, "user_type": "System User"},
+        fields=["name", "full_name"],
+        order_by="full_name asc",
+        limit=200,
+    )
+    customers = frappe.get_all(
+        "Customer",
+        filters={"disabled": 0},
+        fields=["name", "customer_name"],
+        order_by="customer_name asc",
+        limit=500,
+    )
+    periods = sorted(
+        {p for p in frappe.get_all("CRM Monthly Tracker", pluck="period") if p},
+        reverse=True,
+    )
+    notifications = frappe.get_all(
+        "Notification Log",
+        filters={"for_user": user},
+        fields=["name", "subject", "email_content", "read", "creation", "document_type", "document_name"],
+        order_by="creation desc",
+        limit=15,
+    )
+    return {
+        "current_user": user,
+        "current_user_full_name": frappe.db.get_value("User", user, "full_name") or user,
+        "team_users": [{"name": u.name, "full_name": u.full_name or u.name} for u in users],
+        "customers": [{"name": c.name, "customer_name": c.customer_name or c.name} for c in customers],
+        "available_periods": periods,
+        "notifications": notifications,
+    }
