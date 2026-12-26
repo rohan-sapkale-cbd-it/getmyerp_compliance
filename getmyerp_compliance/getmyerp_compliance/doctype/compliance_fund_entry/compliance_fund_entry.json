@@ -24,6 +24,7 @@
   "column_break_ref",
   "reference_no",
   "reference_date",
+  "proof_attachment",
   "erpnext_payment_entry",
   "sync_message",
   "remarks"
@@ -48,6 +49,7 @@
   { "fieldname": "column_break_ref", "fieldtype": "Column Break" },
   { "fieldname": "reference_no", "fieldtype": "Data", "label": "Reference No (UTR / Cheque / TRRN)" },
   { "fieldname": "reference_date", "fieldtype": "Date", "label": "Reference Date" },
+  { "description": "Private payment proof / bank receipt / UTR screenshot.", "fieldname": "proof_attachment", "fieldtype": "Attach", "label": "Payment Proof (Private)" },
   { "fieldname": "erpnext_payment_entry", "fieldtype": "Link", "label": "ERPNext Payment Entry", "options": "Payment Entry", "read_only": 1 },
   { "fieldname": "sync_message", "fieldtype": "Small Text", "label": "ERPNext Sync Status", "read_only": 1 },
   { "fieldname": "remarks", "fieldtype": "Small Text", "label": "Remarks" }

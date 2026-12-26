@@ -114,7 +114,7 @@ def get_statutory_overview() -> dict:
             "total_gross_wages", "total_employee_share", "total_employer_epf",
             "total_employer_eps", "total_edli", "total_admin_charges",
             "total_challan_amount", "challan_status", "trrn_or_challan_no",
-            "paid_amount", "ecr_or_return_filename",
+            "paid_amount", "ecr_or_return_filename", "filing_evidence",
         ],
         order_by="modified desc",
         limit=200,
@@ -275,6 +275,7 @@ def update_job_filing(
     paid_amount: float = 0,
     official_challan_date: str | None = None,
     challan_status: str = "Paid",
+    filing_evidence: str | None = None,
 ) -> dict:
     doc = frappe.get_doc("Compliance Job", job_name)
     assert_establishment_access(doc.establishment)
@@ -282,6 +283,8 @@ def update_job_filing(
         doc.trrn_or_challan_no = trrn_or_challan_no
     if filing_ack_ref is not None:
         doc.filing_ack_ref = filing_ack_ref
+    if filing_evidence is not None:
+        doc.filing_evidence = filing_evidence
     if official_challan_date:
         doc.official_challan_date = official_challan_date
     elif challan_status in ("Paid", "Verified") and not doc.official_challan_date:

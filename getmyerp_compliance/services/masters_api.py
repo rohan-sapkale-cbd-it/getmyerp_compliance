@@ -199,6 +199,7 @@ def get_all_interactions(filters: dict | str | None = None) -> list[dict]:
             "name", "establishment", "customer", "monthly_tracker", "service_type",
             "interaction_type", "direction", "interaction_on", "summary", "details",
             "outcome", "is_client_deferral", "next_action", "next_follow_up_date", "assigned_to",
+            "evidence_attachment",
         ],
         order_by="interaction_on desc",
         limit=300,
@@ -211,6 +212,15 @@ def get_all_interactions(filters: dict | str | None = None) -> list[dict]:
     for r in rows:
         r["establishment_name"] = est_names.get(r.establishment, r.establishment)
     return rows
+
+
+@frappe.whitelist()
+def set_interaction_proof(interaction_name: str, evidence_attachment: str) -> dict:
+    doc = frappe.get_doc("CRM Interaction", interaction_name)
+    assert_establishment_access(doc.establishment)
+    doc.evidence_attachment = evidence_attachment
+    doc.save(ignore_permissions=True)
+    return {"name": doc.name, "evidence_attachment": doc.evidence_attachment}
 
 
 # ---------------------------------------------------------------------------

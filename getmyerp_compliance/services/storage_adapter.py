@@ -23,6 +23,8 @@ RESTRICTED_DOCTYPES = {
     "CRM Monthly Tracker",
     "CRM Interaction",
     "CRM Import Batch",
+    "Compliance Job",
+    "Compliance Fund Entry",
 }
 
 

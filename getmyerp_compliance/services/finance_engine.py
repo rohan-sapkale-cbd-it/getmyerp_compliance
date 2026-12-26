@@ -139,6 +139,15 @@ def _queue_tally_voucher(fund_doc) -> str:
 
 
 @frappe.whitelist()
+def set_fund_entry_proof(entry_name: str, proof_attachment: str) -> dict:
+    doc = frappe.get_doc("Compliance Fund Entry", entry_name)
+    assert_establishment_access(doc.establishment)
+    doc.proof_attachment = proof_attachment
+    doc.save(ignore_permissions=True)
+    return {"name": doc.name, "proof_attachment": doc.proof_attachment}
+
+
+@frappe.whitelist()
 def record_payment_entry(
     establishment: str,
     entry_type: str,
@@ -227,7 +236,7 @@ def get_finance_overview() -> dict:
             "name", "establishment", "customer", "monthly_tracker", "compliance_job",
             "entry_type", "direction", "status", "posting_date", "amount",
             "party_type", "party_name", "payment_mode", "reference_no",
-            "erpnext_payment_entry", "sync_message", "remarks",
+            "proof_attachment", "erpnext_payment_entry", "sync_message", "remarks",
         ],
         order_by="posting_date desc, creation desc",
         limit=300,

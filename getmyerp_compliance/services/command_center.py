@@ -515,6 +515,7 @@ def get_establishment_360(establishment: str) -> dict:
             "next_follow_up_date",
             "assigned_to",
             "monthly_tracker",
+            "evidence_attachment",
         ],
         order_by="interaction_on desc",
         limit=50,
@@ -568,6 +569,7 @@ def quick_update_tracker(
     next_action: str | None = None,
     next_follow_up_date: str | None = None,
     client_payment_remark: str | None = None,
+    evidence_attachment: str | None = None,
 ) -> dict:
     """Quick update API for My Work Queue & Command Center drawers."""
     doc = frappe.get_doc("CRM Monthly Tracker", tracker)
@@ -584,12 +586,13 @@ def quick_update_tracker(
         ("next_action", next_action),
         ("next_follow_up_date", next_follow_up_date),
         ("client_payment_remark", client_payment_remark),
+        ("evidence_attachment", evidence_attachment),
     ):
         if val is not None:
             doc.set(field, val)
 
     doc.save()
-    return {"name": doc.name, "status": doc.status, "is_open": doc.is_open}
+    return {"name": doc.name, "status": doc.status, "is_open": doc.is_open, "evidence_attachment": doc.evidence_attachment}
 
 
 @frappe.whitelist()
@@ -603,6 +606,7 @@ def log_quick_interaction(
     details: str | None = None,
     next_action: str | None = None,
     next_follow_up_date: str | None = None,
+    evidence_attachment: str | None = None,
 ) -> dict:
     assert_establishment_access(establishment)
     est = frappe.db.get_value(
@@ -627,10 +631,11 @@ def log_quick_interaction(
             "outcome": outcome,
             "next_action": next_action,
             "next_follow_up_date": next_follow_up_date,
+            "evidence_attachment": evidence_attachment or "",
         }
     )
     doc.insert()
-    return {"name": doc.name}
+    return {"name": doc.name, "evidence_attachment": doc.evidence_attachment}
 
 
 @frappe.whitelist()
