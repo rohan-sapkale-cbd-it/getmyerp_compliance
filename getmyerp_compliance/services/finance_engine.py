@@ -38,7 +38,7 @@ def _build_tally_xml(voucher_type: str, posting_date: str, party_ledger: str, co
 def _try_create_erpnext_payment_entry(fund_doc) -> tuple[str | None, str]:
     """Safely attempt creating a real ERPNext Payment Entry when Company accounts are configured."""
     if not frappe.db.exists("DocType", "Payment Entry"):
-        return None, "ERPNext Payment Entry DocType not available on this site."
+        return None, "Accounting Payment Entry is not available on this site."
     if fund_doc.entry_type not in ("Advance Received", "Client Recovery", "Fee Receipt", "CA Commission Payout"):
         return None, "Tracked in Compliance Fund Ledger (non-party settlement entry)."
 
@@ -46,7 +46,7 @@ def _try_create_erpnext_payment_entry(fund_doc) -> tuple[str | None, str]:
     party_type = "Supplier" if pe_type == "Pay" else "Customer"
     party = fund_doc.party_name or fund_doc.customer
     if not party or not frappe.db.exists(party_type, party):
-        return None, f"ERPNext {party_type} '{party}' not found; saved in Compliance Fund Ledger only."
+        return None, f"{party_type} '{party}' not found; saved in Compliance Fund Ledger only."
 
     company = fund_doc.consultancy_company
     bank_or_cash = frappe.db.get_value(
@@ -79,9 +79,9 @@ def _try_create_erpnext_payment_entry(fund_doc) -> tuple[str | None, str]:
             }
         )
         pe.insert(ignore_permissions=True)
-        return pe.name, f"Draft ERPNext Payment Entry {pe.name} created successfully."
+        return pe.name, f"Draft Payment Entry {pe.name} created successfully."
     except Exception as exc:
-        return None, f"Saved in Compliance Fund Ledger. ERPNext Payment Entry skipped: {str(exc)[:180]}"
+        return None, f"Saved in Compliance Fund Ledger. Payment Entry skipped: {str(exc)[:180]}"
 
 
 def _sync_tracker_recovery_status(establishment: str, monthly_tracker: str | None = None):
@@ -201,7 +201,7 @@ def record_payment_entry(
     doc.insert(ignore_permissions=True)
 
     pe_name = None
-    sync_msg = "ERPNext Payment Entry creation skipped by user."
+    sync_msg = "Payment Entry creation skipped by user."
     if int(str(create_erpnext_pe or 0)):
         pe_name, sync_msg = _try_create_erpnext_payment_entry(doc)
         if pe_name:

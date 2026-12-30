@@ -1,7 +1,8 @@
-"""Whitelisted APIs for creating, listing, submitting, and printing ERPNext Quotations.
+"""Whitelisted APIs for creating, listing, submitting, and printing Invoices.
 
-Reuses core ERPNext ``Quotation`` and ``Item`` DocTypes without adding custom
-fields or modifying core tables.
+Under the hood this reuses ERPNext's core invoice table (``Sales Invoice``)
+and ``Item`` DocType without modifying core schemas, while presenting all
+operations and print output cleanly as **Invoice**.
 """
 
 from __future__ import annotations
@@ -19,11 +20,10 @@ from getmyerp_compliance.getmyerp_compliance.permissions import (
 
 DEFAULT_SERVICE_ITEM = "GME-COMPLIANCE-SVC"
 
-DEFAULT_TERMS = """1. Payment Terms: 100% of consultancy retainer fees payable within 7 days of invoice date.
-2. Statutory Challans: Government EPFO/ESIC challan amounts are strictly separate from consultancy fees and must be funded in advance or reimbursed within 3 business days.
-3. Data Cut-off: Client shall share accurate monthly wage sheets, joiner/exit details, and attendance/NCP days before processing.
-4. Confidentiality & Portal Security: All files are stored privately with access controls; client remains responsible for statutory data accuracy.
-5. Validity: This quotation is valid until the date stated above."""
+DEFAULT_TERMS = """1. Payment Terms: Payable on or before the due date stated above via NEFT / RTGS / UPI.
+2. Statutory Challans: Government EPFO/ESIC challan amounts are strictly separate from consultancy fees.
+3. Reference: Please quote the Invoice Number while making bank transfers.
+4. Subject to local jurisdiction. This is a computer-generated invoice."""
 
 
 def _as_dict(val) -> dict:
@@ -61,7 +61,7 @@ def _ensure_service_item() -> str:
 
 
 def _find_tax_accounts(company: str, tax_mode: str) -> list[tuple[str, str, float]]:
-    """Try locating standard Output GST accounts for ERPNext Quotation taxes."""
+    """Try locating standard Output GST accounts for invoice taxes."""
     if tax_mode == "No Tax":
         return []
     tax_accounts = frappe.get_all(
@@ -94,15 +94,25 @@ def _find_tax_accounts(company: str, tax_mode: str) -> list[tuple[str, str, floa
     return [(fallback, "Output GST", 1.0)] if fallback else []
 
 
-def _format_quotation_doc(q) -> dict:
+def _format_invoice_doc(inv) -> dict:
     """Build normalized payload suitable for both table rows and A4 Print Preview."""
     company_info = (
-        frappe.db.get_value("Company", q.company, ["company_name", "tax_id", "default_currency", "email", "phone_no"], as_dict=True)
-        or {"company_name": q.company}
+        frappe.db.get_value(
+            "Company",
+            inv.company,
+            ["company_name", "tax_id", "default_currency", "email", "phone_no"],
+            as_dict=True,
+        )
+        or {"company_name": inv.company}
     )
     cust_info = (
-        frappe.db.get_value("Customer", q.party_name, ["customer_name", "tax_id", "mobile_no", "email_id"], as_dict=True)
-        if q.quotation_to == "Customer" and q.party_name
+        frappe.db.get_value(
+            "Customer",
+            inv.customer,
+            ["customer_name", "tax_id", "mobile_no", "email_id"],
+            as_dict=True,
+        )
+        if inv.customer
         else {}
     ) or {}
 
@@ -117,7 +127,7 @@ def _format_quotation_doc(q) -> dict:
             "amount": flt(it.amount),
             "uom": it.uom or "Nos",
         }
-        for it in (q.items or [])
+        for it in (inv.items or [])
     ]
     taxes = [
         {
@@ -125,14 +135,16 @@ def _format_quotation_doc(q) -> dict:
             "rate": flt(t.rate),
             "tax_amount": flt(t.tax_amount),
         }
-        for t in (q.taxes or [])
+        for t in (inv.taxes or [])
     ]
 
-    net_total = flt(q.net_total or q.total)
-    total_taxes = flt(q.total_taxes_and_charges)
-    grand_total = flt(q.grand_total or net_total + total_taxes)
-    currency = q.currency or company_info.get("default_currency") or "INR"
-    in_words = q.in_words or ""
+    net_total = flt(inv.net_total or inv.total)
+    total_taxes = flt(inv.total_taxes_and_charges)
+    grand_total = flt(inv.grand_total or net_total + total_taxes)
+    outstanding = flt(inv.outstanding_amount) if inv.docstatus == 1 else grand_total
+    paid_amount = max(0.0, grand_total - outstanding) if inv.docstatus == 1 else 0.0
+    currency = inv.currency or company_info.get("default_currency") or "INR"
+    in_words = inv.in_words or ""
     if not in_words:
         try:
             in_words = money_in_words(grand_total, currency)
@@ -140,39 +152,40 @@ def _format_quotation_doc(q) -> dict:
             in_words = ""
 
     return {
-        "name": q.name,
-        "title": q.title or q.customer_name or q.party_name,
-        "company": q.company,
-        "company_name": company_info.get("company_name") or q.company,
+        "name": inv.name,
+        "title": inv.title or inv.customer_name or inv.customer,
+        "company": inv.company,
+        "company_name": company_info.get("company_name") or inv.company,
         "company_tax_id": company_info.get("tax_id") or "",
         "company_email": company_info.get("email") or "",
         "company_phone": company_info.get("phone_no") or "",
-        "quotation_to": q.quotation_to,
-        "party_name": q.party_name,
-        "customer_name": q.customer_name or cust_info.get("customer_name") or q.party_name,
+        "customer": inv.customer,
+        "customer_name": inv.customer_name or cust_info.get("customer_name") or inv.customer,
         "customer_tax_id": cust_info.get("tax_id") or "",
         "customer_mobile": cust_info.get("mobile_no") or "",
         "customer_email": cust_info.get("email_id") or "",
-        "transaction_date": str(q.transaction_date or ""),
-        "valid_till": str(q.valid_till or ""),
-        "status": q.status or ("Draft" if q.docstatus == 0 else "Open"),
-        "docstatus": cint(q.docstatus),
+        "posting_date": str(inv.posting_date or ""),
+        "due_date": str(inv.due_date or ""),
+        "status": inv.status or ("Draft" if inv.docstatus == 0 else "Unpaid"),
+        "docstatus": cint(inv.docstatus),
         "currency": currency,
         "items": items,
         "taxes": taxes,
         "net_total": net_total,
         "total_taxes_and_charges": total_taxes,
         "grand_total": grand_total,
+        "paid_amount": paid_amount,
+        "outstanding_amount": outstanding,
         "in_words": in_words,
-        "terms": q.terms or "",
-        "remarks": q.get("order_type") or "",
-        "print_url": f"/printview?doctype=Quotation&name={q.name}&format=Compliance%20Quotation&trigger_print=0",
+        "terms": inv.terms or "",
+        "remarks": inv.remarks or "",
+        "print_url": f"/printview?doctype=Sales%20Invoice&name={inv.name}&format=Compliance%20Invoice&trigger_print=0",
     }
 
 
 @frappe.whitelist()
-def get_quotation_bootstrap() -> dict:
-    has_quotation = bool(frappe.db.exists("DocType", "Quotation"))
+def get_invoice_bootstrap() -> dict:
+    has_invoice = bool(frappe.db.exists("DocType", "Sales Invoice"))
     companies = frappe.get_all("Company", fields=["name", "company_name", "tax_id", "default_currency"], limit=50)
     customers = frappe.get_all(
         "Customer",
@@ -202,7 +215,7 @@ def get_quotation_bootstrap() -> dict:
             limit=100,
         )
     return {
-        "erpnext_available": has_quotation,
+        "erpnext_available": has_invoice,
         "companies": companies,
         "customers": customers,
         "establishments": establishments,
@@ -212,11 +225,11 @@ def get_quotation_bootstrap() -> dict:
 
 
 @frappe.whitelist()
-def get_quotations() -> list[dict]:
-    if not frappe.db.exists("DocType", "Quotation"):
+def get_invoices() -> list[dict]:
+    if not frappe.db.exists("DocType", "Sales Invoice"):
         return []
     names = frappe.get_all(
-        "Quotation",
+        "Sales Invoice",
         pluck="name",
         order_by="modified desc",
         limit=100,
@@ -224,31 +237,31 @@ def get_quotations() -> list[dict]:
     result = []
     for name in names:
         try:
-            q = frappe.get_doc("Quotation", name)
-            if frappe.has_permission("Quotation", "read", q):
-                result.append(_format_quotation_doc(q))
+            inv = frappe.get_doc("Sales Invoice", name)
+            if frappe.has_permission("Sales Invoice", "read", inv):
+                result.append(_format_invoice_doc(inv))
         except Exception:
             continue
     return result
 
 
 @frappe.whitelist()
-def get_quotation_detail(name: str) -> dict:
-    q = frappe.get_doc("Quotation", name)
-    if not frappe.has_permission("Quotation", "read", q):
-        frappe.throw(_("You do not have permission to read Quotation {0}.").format(name), frappe.PermissionError)
-    return _format_quotation_doc(q)
+def get_invoice_detail(name: str) -> dict:
+    inv = frappe.get_doc("Sales Invoice", name)
+    if not frappe.has_permission("Sales Invoice", "read", inv):
+        frappe.throw(_("You do not have permission to read Invoice {0}.").format(name), frappe.PermissionError)
+    return _format_invoice_doc(inv)
 
 
 @frappe.whitelist()
-def create_quotation(payload: dict | str) -> dict:
-    if not frappe.db.exists("DocType", "Quotation"):
-        frappe.throw(_("ERPNext Quotation DocType is not installed on this site."))
+def create_invoice(payload: dict | str) -> dict:
+    if not frappe.db.exists("DocType", "Sales Invoice"):
+        frappe.throw(_("Billing module is not installed on this site."))
 
     data = _as_dict(payload)
-    party_name = (data.get("party_name") or "").strip()
-    if not party_name or not frappe.db.exists("Customer", party_name):
-        frappe.throw(_("Please select a valid ERPNext Customer."))
+    customer = (data.get("customer") or "").strip()
+    if not customer or not frappe.db.exists("Customer", customer):
+        frappe.throw(_("Please select a valid Customer."))
 
     company = (
         data.get("company")
@@ -260,22 +273,23 @@ def create_quotation(payload: dict | str) -> dict:
 
     raw_items = data.get("items") or []
     if not raw_items:
-        frappe.throw(_("Add at least one service line item to the Quotation."))
+        frappe.throw(_("Add at least one service line item to the Invoice."))
 
     fallback_item = _ensure_service_item()
-    txn_date = data.get("transaction_date") or nowdate()
-    valid_till = data.get("valid_till") or add_days(txn_date, 30)
+    posting_date = data.get("posting_date") or nowdate()
+    due_date = data.get("due_date") or add_days(posting_date, 7)
 
-    q = frappe.get_doc(
+    inv = frappe.get_doc(
         {
-            "doctype": "Quotation",
-            "quotation_to": "Customer",
-            "party_name": party_name,
+            "doctype": "Sales Invoice",
+            "customer": customer,
             "company": company,
-            "transaction_date": txn_date,
-            "valid_till": valid_till,
-            "order_type": "Sales",
+            "posting_date": posting_date,
+            "due_date": due_date,
+            "set_posting_time": 1,
+            "update_stock": 0,
             "terms": data.get("terms") or DEFAULT_TERMS,
+            "remarks": data.get("remarks") or "",
         }
     )
 
@@ -289,8 +303,8 @@ def create_quotation(payload: dict | str) -> dict:
         qty = flt(row.get("qty")) or 1.0
         rate = flt(row.get("rate"))
         sac = (row.get("sac_code") or "").strip()
-        full_desc = f"{desc} (SAC: {sac})" if sac and f"SAC:" not in desc else desc
-        q.append(
+        full_desc = f"{desc} (SAC: {sac})" if sac and "SAC:" not in desc else desc
+        inv.append(
             "items",
             {
                 "item_code": item_code,
@@ -301,7 +315,7 @@ def create_quotation(payload: dict | str) -> dict:
             },
         )
 
-    if not q.items:
+    if not inv.items:
         frappe.throw(_("Please enter valid service line item details."))
 
     tax_mode = data.get("tax_mode") or "CGST + SGST"
@@ -309,7 +323,7 @@ def create_quotation(payload: dict | str) -> dict:
     if gst_rate > 0 and tax_mode != "No Tax":
         tax_accounts = _find_tax_accounts(company, tax_mode)
         for acc, label, factor in tax_accounts:
-            q.append(
+            inv.append(
                 "taxes",
                 {
                     "charge_type": "On Net Total",
@@ -319,20 +333,20 @@ def create_quotation(payload: dict | str) -> dict:
                 },
             )
 
-    q.set_missing_values()
-    q.calculate_taxes_and_totals()
-    q.insert(ignore_permissions=False)
+    inv.set_missing_values()
+    inv.calculate_taxes_and_totals()
+    inv.insert(ignore_permissions=False)
 
     if cint(data.get("submit_now")):
-        q.submit()
+        inv.submit()
 
-    return _format_quotation_doc(q)
+    return _format_invoice_doc(inv)
 
 
 @frappe.whitelist()
-def submit_quotation(name: str) -> dict:
+def submit_invoice(name: str) -> dict:
     assert_manager()
-    q = frappe.get_doc("Quotation", name)
-    if q.docstatus == 0:
-        q.submit()
-    return _format_quotation_doc(q)
+    inv = frappe.get_doc("Sales Invoice", name)
+    if inv.docstatus == 0:
+        inv.submit()
+    return _format_invoice_doc(inv)
