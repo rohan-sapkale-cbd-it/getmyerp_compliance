@@ -4,6 +4,7 @@ app_publisher = "CBD IT Solutions Pvt. Ltd."
 app_description = "GetmyERP Payroll & Statutory Compliance Operations CRM (Phase 1)"
 app_email = "admin@cbditsolutions.com"
 app_license = "mit"
+app_logo_url = "/assets/getmyerp_compliance/images/cbd-emblem.png"
 
 # Matches CBD Automation / Field Sales v16 hooks conventions.
 # Frappe & ERPNext v16 dependencies are declared in pyproject.toml under
